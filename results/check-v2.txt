@@ -1,0 +1,3 @@
+$ python3 check_data.py users.csv   # AI-ийн 2-р хувилбар
+Мөрийн тоо: 20
+Нийт асуудал: 0

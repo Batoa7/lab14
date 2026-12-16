@@ -1,0 +1,13 @@
+$ python3 check_data.py users-bad.csv
+Мөрийн тоо: 8
+Мөр 3: age=200 — мужаас гадуур
+Мөр 4: email=cara.winn.example.com — формат буруу
+Мөр 5: email хоосон
+Мөр 7: role хоосон
+Мөр 7: age=0 — мужаас гадуур
+Мөр 8: email=gia@lunde@example.com — формат буруу
+Мөр 8: age=abc — тоо биш
+Мөр 9: country хоосон
+Мөр 9: age=-5 — мужаас гадуур
+Мөр 2, 6: ana.teller@example.com давхардсан
+Нийт асуудал: 10
