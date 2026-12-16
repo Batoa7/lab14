@@ -1,0 +1,5 @@
+$ # pyproject.toml: pytest_add_cli_args_test_selection = ["tests_ai/test_validators.py"]  (зөвхөн AI-ийн тест)
+$ mutmut run
+32/32  🎉 32 🫥 0  ⏰ 0  🤔 0  🙁 0  🔇 0  🧙 0
+
+$ mutmut results

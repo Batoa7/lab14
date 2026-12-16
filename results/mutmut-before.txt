@@ -1,0 +1,10 @@
+$ mutmut run
+    done in 125ms (1 files mutated, 0 ignored, 0 unmodified)
+    done
+    done
+    done
+Running mutation testing
+146.10 mutations/second
+32/32  🎉 32 🫥 0  ⏰ 0  🤔 0  🙁 0  🔇 0  🧙 0
+
+$ mutmut results
