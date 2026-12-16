@@ -129,3 +129,26 @@ AI тодорхойгүй тохиолдлыг тестэд оруулаагүй
 ### Туршилт: зөвхөн код өгөхөд
 
 Өөр AI агентад docstring-гүй, зөвхөн кодыг өгч тест бичүүлсэн (tests_ai_code_only/, 52 тест). Анхны код дээр **2 failed, 50 passed** (results/pytest-ai-code-only.txt). Унасан 2 тест нь `is_valid_email(["a@b"])`, `is_valid_email({"a": "@"})` TypeError өгнө гэж хүлээсэн, гэвч list, dict дээр `in` ажилладаг тул False буцаадаг. Энэ нь кодын алдаа биш, тестийн алдаа. Харин спекийн 3 зөрүүг огт олоогүй: "a@b", "@", "@example.com", "user@" зэргийг хүчинтэй гэж assert хийсэн. Зассан код дээр ажиллуулахад эдгээр нь унаж байна: 7 failed, 45 passed (results/pytest-ai-code-only-fixed.txt). Спецификаци байхгүй үед AI кодын одоогийн зан төлөвийг үнэн гэж үзэж алдааг "зөв" болгож бэхжүүлдэг. Тиймээс AI-д юуг үнэн гэж өгөх нь тестийн чанарыг шийддэг. tests_ai_code_only/ нь pyproject.toml-ийн testpaths-д ороогүй тул `pytest`-д ажиллахгүй.
+
+## Ажил 3: Self-healing ба семантик локатор
+
+| Байдал | Команд | Үр дүн | Файл |
+|---|---|---|---|
+| v1, #loginBtn | `npx playwright test` | 1 passed | results/pw-v1.txt |
+| v2, #loginBtn | `DEMO=demo-v2.html npx playwright test` | 1 failed, `TimeoutError: locator.click: Timeout 10000ms exceeded.` | results/pw-v2-broken.txt |
+| v2, AI-ийн засвар | `DEMO=demo-v2.html npx playwright test -g self-healing` | 1 passed | results/pw-v2-healed.txt |
+| v1, семантик | `npx playwright test -g семантик` | 1 passed | results/pw-semantic-v1.txt |
+| v2, семантик | `DEMO=demo-v2.html npx playwright test -g семантик` | 1 passed | results/pw-semantic-v2.txt |
+
+Эвдрэлийн шалтгаан: v2 дээр товчны `id="loginBtn"` алга болж, оронд нь `class="btn btn-primary"` болсон. Playwright 10 секунд хүлээгээд TimeoutError өгсөн.
+
+AI-ийн санал (prompts/ajil3.md): AI-д v2-ийн DOM-ыг өгөхөд 3 санал гаргасан:
+1. `getByRole('button', { name: 'Нэвтрэх' })`, итгэлцэл ~92%
+2. `form.auth-form button[type="submit"]`, ~80%
+3. `button.btn.btn-primary`, ~60%. Дизайны class тул хамгийн эмзэг гэж өөрөө хэлсэн.
+
+AI-ийн 1-р санал нь яг семантик локатор байсан. Тиймээс self-healing тестэд 2-р саналыг ашигласан. Мөн тестийг `#loginBtn`-ийг эхэлж хайгаад олдохгүй бол AI-ийн локатор руу шилждэг байдлаар (`.or()`) бичсэн, ингэснээр v1 дээр ч ажиллана. Энэ нь self-healing хэрэгслүүдийн ажилладаг зарчим: хуучин локатор эвдэрвэл өөр шинжээр элементийг дахин олно.
+
+Бүх тест хамт: v1 дээр 3 passed (results/pw-all-v1.txt), v2 дээр id тест унаж, self-healing ба семантик 2 passed (results/pw-all-v2.txt). v2-ийн id тест нь эвдрэлийг харуулах зорилготой тул засаагүй.
+
+Харьцуулалт: Self-healing нь тест эвдэрсний дараа засдаг арга. AI DOM-оос төстэй элемент хайж олдог ч сонголт нь итгэлцлийн хувиар л хэмжигддэг, буруу товч (жишээ нь өөр submit) сонгох эрсдэлтэй тул хүн шалгах хэрэгтэй. Семантик локатор нь хэрэглэгчийн харж буй зүйлд (role ба "Нэвтрэх" текст) тулгуурладаг тул id, class өөрчлөгдсөн ч эвдрээгүй, v1, v2 хоёуланд ногоон гарсан. Харин товчны текст өөрчлөгдөх, олон хэлтэй болох үед семантик локатор эвдэрнэ, тэр үед data-testid эсвэл self-healing хэрэгтэй болно. "Урьдчилан сэргийлэлт > эмчилгээ" гэдэгтэй санал нийлж байна: эхнээсээ семантик локатор эсвэл data-testid ашиглавал self-healing хэрэггүй болно. Self-healing-ийг олон хуучин тесттэй, локатор нь эмх замбараагүй төсөлд түр арга болгон ашиглах нь зүгээр.

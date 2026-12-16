@@ -14,5 +14,18 @@ test(`id локатор — ${DEMO}`, async ({ page }) => {
   await page.locator('#loginBtn').click();
 });
 
-// TODO Ажил 3: AI-ийн санал болгосон (self-healing) локатортой тест
-// TODO Ажил 3: getByRole('button', { name: 'Нэвтрэх' }) семантик локатортой тест
+// Ажил 3: AI-ийн санал болгосон (self-healing) локатор. prompts/ajil3.md-ийн "Нөөц 1".
+// AI-ийн үндсэн санал getByRole байсан бөгөөд энэ нь доорх семантик тесттэй ижил тул
+// self-healing-ийн DOM шинж чанарт (class, type) суурилсан саналыг тусад нь туршив.
+test(`self-healing локатор — ${DEMO}`, async ({ page }) => {
+  await page.goto(pageUrl(DEMO));
+  // Хуучин локатор олдохгүй бол AI-ийн "эмчилсэн" локатор руу шилжинэ
+  const healed = page.locator('#loginBtn').or(page.locator('form.auth-form button[type="submit"]'));
+  await healed.click();
+});
+
+// Ажил 3: семантик локатор (role + харагдах нэр)
+test(`семантик локатор — ${DEMO}`, async ({ page }) => {
+  await page.goto(pageUrl(DEMO));
+  await page.getByRole('button', { name: 'Нэвтрэх' }).click();
+});
