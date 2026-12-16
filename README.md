@@ -70,3 +70,62 @@ AI 29 кейс гаргасан (Functional 7, Negative 8, Boundary 6, Security 
 Өөрөө нэмсэн: TC14. Заавар дээрх "R3-ын дараах зөв нэвтрэлт" гэсэн edge case. AI түгжигдсэн үеийн зөв нууц үгийг (TC11) шалгасан ч түгжээ дууссаны дараа нэвтэрч болох эсэхийг шалгаагүй байсан. "Түр" гэдэг үг түгжээ хугацааны дараа нээгдэнэ гэсэн утгатай.
 
 AI таамаглалаа ихэнхдээ зөв ялгасан. Гэхдээ 6 кейсийн хүлээгдэх үр дүнд "Q-ээр тодруулна" гэж бичээд хүснэгтэд үлдээсэн, мөн security кейсүүдийг шаардлагад байхгүй байхад нэмсэн.
+
+## Ажил 2: Код → нэгжийн тест
+
+AI-д validators.py-г бүтнээр нь (спецификаци + код) өгөөд "код спецификациас зөрвөл тестийг спецификацийн дагуу бич" гэж хэлсэн (prompts/ajil2.md). AI tests_ai/test_validators.py-д 53 тест бичсэн. Засахаас өмнө commit хийсэн (Ажил 2a).
+
+`pytest tests_ai/ -v` → **12 failed, 41 passed** (results/pytest-ai-before.txt)
+
+### Унасан тестүүдийн шийдвэр
+
+| Тест | Юуг шалгасан | Шийдвэр | Үндэслэл |
+|---|---|---|---|
+| test_email_at_sign_count_must_be_exactly_one[a@@b.co] | '@' хоёр | кодын алдаа | Спек 1: '@' яг нэг. Код зөвхөн `"@" in email` шалгадаг. |
+| test_email_at_sign_count_must_be_exactly_one[a@b@c.co] | '@' хоёр | кодын алдаа | Спек 1 |
+| test_email_at_sign_count_must_be_exactly_one[@@] | '@' хоёр, хоосон хэсэг | кодын алдаа | Спек 1, 3 |
+| test_email_at_sign_count_must_be_exactly_one[a@b.co@] | '@' хоёр | кодын алдаа | Спек 1 |
+| test_email_domain_must_contain_dot[user@domain] | домэйнд '.' алга | кодын алдаа | Спек 2: '@'-ийн дараа '.' заавал. Код шалгадаггүй. |
+| test_email_domain_must_contain_dot[user@localhost] | домэйнд '.' алга | кодын алдаа | Спек 2 |
+| test_email_domain_must_contain_dot[a@b] | домэйнд '.' алга | кодын алдаа | Спек 2 |
+| test_email_domain_must_contain_dot[user@] | домэйн хоосон | кодын алдаа | Спек 2 |
+| test_email_domain_must_contain_dot[a.b@domain] | '.' нь зөвхөн '@'-ийн өмнө | кодын алдаа | Спек 2 нь '@'-ийн ДАРААХ хэсгийг заасан |
+| test_email_local_part_must_not_be_empty[@b.co] | локал хэсэг хоосон | кодын алдаа | Спек 3: '@'-ийн өмнөх хэсэг хоосон биш. Код шалгадаггүй. |
+| test_email_local_part_must_not_be_empty[@example.com] | локал хэсэг хоосон | кодын алдаа | Спек 3 |
+| test_email_local_part_must_not_be_empty[@a.b] | локал хэсэг хоосон | кодын алдаа | Спек 3 |
+
+12-уулаа кодын алдаа, тестийн алдаа (AI спекийг буруу ойлгосон) олдоогүй. Нийтдээ 3 зөрүү: '@'-ийн тоо, домэйн дэх '.', хоосон локал хэсэг. password_strength спектэй таарч байсан.
+
+### Засвар
+
+validators.py-ийн is_valid_email-ийг засав (Ажил 2b commit, зөвхөн validators.py өөрчлөгдсөн):
+
+```python
+def is_valid_email(email):
+    if email.count("@") != 1:          # 1
+        return False
+    local, domain = email.split("@")
+    if not local:                      # 3
+        return False
+    if "." not in domain:              # 2
+        return False
+    if domain.lower() == "test.com":   # 4
+        return False
+    return True
+```
+
+### Спецификаци тодорхойгүй тохиолдлууд
+
+AI тодорхойгүй тохиолдлыг тестэд оруулаагүй тул tests_ai/test_validators_ambiguous.py-д өөрөө 7 тест нэмсэн (тусдаа commit):
+
+| Тохиолдол | Сонгосон тайлбар | Үндэслэл |
+|---|---|---|
+| A@TEST.COM | False | Домэйн нэр том жижиг үсэг ялгадаггүй, TEST.COM нь test.com-той ижил домэйн. Хуучин код `endswith("@test.com")` гэж том үсгийг алгасдаг байсан. |
+| a@.com | True | Спекийг үгчлэн уншвал '@'-ийн дараа '.' байгаа тул хангана. Илүү хатуу дүрэм (домэйн '.'-ээр эхлэхгүй) спекд байхгүй тул нэмээгүй. |
+| a@sub.test.com, a@test.com.au | True | Спек зөвхөн test.com домэйныг хориглосон, дэд домэйн эсвэл өөр домэйныг биш. |
+
+Засварын дараа: `pytest tests_ai/ -v` → **60 passed** (results/pytest-ai-after.txt)
+
+### Туршилт: зөвхөн код өгөхөд
+
+Өөр AI агентад docstring-гүй, зөвхөн кодыг өгч тест бичүүлсэн (tests_ai_code_only/, 52 тест). Анхны код дээр **2 failed, 50 passed** (results/pytest-ai-code-only.txt). Унасан 2 тест нь `is_valid_email(["a@b"])`, `is_valid_email({"a": "@"})` TypeError өгнө гэж хүлээсэн, гэвч list, dict дээр `in` ажилладаг тул False буцаадаг. Энэ нь кодын алдаа биш, тестийн алдаа. Харин спекийн 3 зөрүүг огт олоогүй: "a@b", "@", "@example.com", "user@" зэргийг хүчинтэй гэж assert хийсэн. Зассан код дээр ажиллуулахад эдгээр нь унаж байна: 7 failed, 45 passed (results/pytest-ai-code-only-fixed.txt). Спецификаци байхгүй үед AI кодын одоогийн зан төлөвийг үнэн гэж үзэж алдааг "зөв" болгож бэхжүүлдэг. Тиймээс AI-д юуг үнэн гэж өгөх нь тестийн чанарыг шийддэг. tests_ai_code_only/ нь pyproject.toml-ийн testpaths-д ороогүй тул `pytest`-д ажиллахгүй.

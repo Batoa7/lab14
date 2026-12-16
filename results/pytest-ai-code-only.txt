@@ -1,0 +1,90 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- /home/battumur/Documents/F.CSA313/lab14/venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/battumur/Documents/F.CSA313/lab14
+configfile: pyproject.toml
+plugins: platformdirs-4.15.1
+collecting ... collected 52 items
+
+tests_ai_code_only/test_validators_code_only.py::test_is_valid_email_accepts[user@example.com] PASSED [  1%]
+tests_ai_code_only/test_validators_code_only.py::test_is_valid_email_accepts[a@b] PASSED [  3%]
+tests_ai_code_only/test_validators_code_only.py::test_is_valid_email_accepts[@] PASSED [  5%]
+tests_ai_code_only/test_validators_code_only.py::test_is_valid_email_accepts[user@test.org] PASSED [  7%]
+tests_ai_code_only/test_validators_code_only.py::test_is_valid_email_accepts[user@test.com.au] PASSED [  9%]
+tests_ai_code_only/test_validators_code_only.py::test_is_valid_email_accepts[user@mytest.com] PASSED [ 11%]
+tests_ai_code_only/test_validators_code_only.py::test_is_valid_email_accepts[user@TEST.COM] PASSED [ 13%]
+tests_ai_code_only/test_validators_code_only.py::test_is_valid_email_accepts[a@b@c.com] PASSED [ 15%]
+tests_ai_code_only/test_validators_code_only.py::test_is_valid_email_accepts[@example.com] PASSED [ 17%]
+tests_ai_code_only/test_validators_code_only.py::test_is_valid_email_accepts[user@] PASSED [ 19%]
+tests_ai_code_only/test_validators_code_only.py::test_is_valid_email_rejects[] PASSED [ 21%]
+tests_ai_code_only/test_validators_code_only.py::test_is_valid_email_rejects[plainstring] PASSED [ 23%]
+tests_ai_code_only/test_validators_code_only.py::test_is_valid_email_rejects[user.example.com] PASSED [ 25%]
+tests_ai_code_only/test_validators_code_only.py::test_is_valid_email_rejects[ ] PASSED [ 26%]
+tests_ai_code_only/test_validators_code_only.py::test_is_valid_email_rejects[user@test.com] PASSED [ 28%]
+tests_ai_code_only/test_validators_code_only.py::test_is_valid_email_rejects[@test.com] PASSED [ 30%]
+tests_ai_code_only/test_validators_code_only.py::test_is_valid_email_rejects[a@b@test.com] PASSED [ 32%]
+tests_ai_code_only/test_validators_code_only.py::test_is_valid_email_non_string_raises[None] PASSED [ 34%]
+tests_ai_code_only/test_validators_code_only.py::test_is_valid_email_non_string_raises[123] PASSED [ 36%]
+tests_ai_code_only/test_validators_code_only.py::test_is_valid_email_non_string_raises[4.5] PASSED [ 38%]
+tests_ai_code_only/test_validators_code_only.py::test_is_valid_email_non_string_raises[bad3] FAILED [ 40%]
+tests_ai_code_only/test_validators_code_only.py::test_is_valid_email_non_string_raises[bad4] FAILED [ 42%]
+tests_ai_code_only/test_validators_code_only.py::test_is_valid_email_bytes_raises PASSED [ 44%]
+tests_ai_code_only/test_validators_code_only.py::test_password_strength_weak[] PASSED [ 46%]
+tests_ai_code_only/test_validators_code_only.py::test_password_strength_weak[a] PASSED [ 48%]
+tests_ai_code_only/test_validators_code_only.py::test_password_strength_weak[1234567] PASSED [ 50%]
+tests_ai_code_only/test_validators_code_only.py::test_password_strength_weak[abcdefg] PASSED [ 51%]
+tests_ai_code_only/test_validators_code_only.py::test_password_strength_weak[abc123] PASSED [ 53%]
+tests_ai_code_only/test_validators_code_only.py::test_password_strength_weak[a1b2c3d] PASSED [ 55%]
+tests_ai_code_only/test_validators_code_only.py::test_password_strength_weak[       ] PASSED [ 57%]
+tests_ai_code_only/test_validators_code_only.py::test_password_strength_weak[!@#$%^&] PASSED [ 59%]
+tests_ai_code_only/test_validators_code_only.py::test_password_strength_medium[abcdefgh] PASSED [ 61%]
+tests_ai_code_only/test_validators_code_only.py::test_password_strength_medium[12345678] PASSED [ 63%]
+tests_ai_code_only/test_validators_code_only.py::test_password_strength_medium[abcdefghijklmnop] PASSED [ 65%]
+tests_ai_code_only/test_validators_code_only.py::test_password_strength_medium[ABCDEFGH] PASSED [ 67%]
+tests_ai_code_only/test_validators_code_only.py::test_password_strength_medium[1234567890123] PASSED [ 69%]
+tests_ai_code_only/test_validators_code_only.py::test_password_strength_medium[!@#$%^&*] PASSED [ 71%]
+tests_ai_code_only/test_validators_code_only.py::test_password_strength_medium[        ] PASSED [ 73%]
+tests_ai_code_only/test_validators_code_only.py::test_password_strength_medium[abcd!@#$] PASSED [ 75%]
+tests_ai_code_only/test_validators_code_only.py::test_password_strength_medium[1234!@#$] PASSED [ 76%]
+tests_ai_code_only/test_validators_code_only.py::test_password_strength_strong[abcdefg1] PASSED [ 78%]
+tests_ai_code_only/test_validators_code_only.py::test_password_strength_strong[1abcdefg] PASSED [ 80%]
+tests_ai_code_only/test_validators_code_only.py::test_password_strength_strong[Passw0rd] PASSED [ 82%]
+tests_ai_code_only/test_validators_code_only.py::test_password_strength_strong[Abcdef12!] PASSED [ 84%]
+tests_ai_code_only/test_validators_code_only.py::test_password_strength_strong[aaaaaaa9] PASSED [ 86%]
+tests_ai_code_only/test_validators_code_only.py::test_password_strength_strong[9ZZZZZZZZZZZZZZZZZZZZ] PASSED [ 88%]
+tests_ai_code_only/test_validators_code_only.py::test_password_strength_strong[\u043f\u0430\u0440\u043e\u043b\u044c123] PASSED [ 90%]
+tests_ai_code_only/test_validators_code_only.py::test_password_strength_length_boundary PASSED [ 92%]
+tests_ai_code_only/test_validators_code_only.py::test_password_strength_non_sized_raises[None] PASSED [ 94%]
+tests_ai_code_only/test_validators_code_only.py::test_password_strength_non_sized_raises[123] PASSED [ 96%]
+tests_ai_code_only/test_validators_code_only.py::test_password_strength_non_sized_raises[4.5] PASSED [ 98%]
+tests_ai_code_only/test_validators_code_only.py::test_password_strength_list_input_iterates_elements PASSED [100%]
+
+=================================== FAILURES ===================================
+_________________ test_is_valid_email_non_string_raises[bad3] __________________
+
+bad = ['a@b']
+
+    @pytest.mark.parametrize("bad", [None, 123, 4.5, ["a@b"], {"a": "@"}])
+    def test_is_valid_email_non_string_raises(bad):
+        # `in` / `.endswith` are unsupported (or behave differently) for these types
+>       with pytest.raises((TypeError, AttributeError)):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE any of (TypeError, AttributeError)
+
+tests_ai_code_only/test_validators_code_only.py:46: Failed
+_________________ test_is_valid_email_non_string_raises[bad4] __________________
+
+bad = {'a': '@'}
+
+    @pytest.mark.parametrize("bad", [None, 123, 4.5, ["a@b"], {"a": "@"}])
+    def test_is_valid_email_non_string_raises(bad):
+        # `in` / `.endswith` are unsupported (or behave differently) for these types
+>       with pytest.raises((TypeError, AttributeError)):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE any of (TypeError, AttributeError)
+
+tests_ai_code_only/test_validators_code_only.py:46: Failed
+=========================== short test summary info ============================
+FAILED tests_ai_code_only/test_validators_code_only.py::test_is_valid_email_non_string_raises[bad3]
+FAILED tests_ai_code_only/test_validators_code_only.py::test_is_valid_email_non_string_raises[bad4]
+========================= 2 failed, 50 passed in 0.12s =========================
