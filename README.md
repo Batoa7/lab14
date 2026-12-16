@@ -30,7 +30,7 @@ npx playwright test
 
 ## AI ашиглалт
 
-Энэ лабыг Claude Code (Anthropic) ашиглан хийсэн. AI-ийн хувилбарууд:
+Энэ лабыг Claude (Anthropic) ашиглан хийсэн. AI-ийн хувилбарууд:
 
 - Claude Sonnet 5.5: Ажил 1, 2, 3, 5б-ийн AI гаралт
 - Claude Haiku 5.5: Ажил 4-ийн synthetic өгөгдөл
